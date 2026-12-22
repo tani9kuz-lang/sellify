@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class Ad {
-    private String author;
+    private Integer author;
     private String image;
     private Integer pk;
     private Integer price;
