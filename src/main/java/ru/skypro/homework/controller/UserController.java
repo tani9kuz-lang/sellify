@@ -11,8 +11,10 @@ import ru.skypro.homework.dto.NewPassword;
 import ru.skypro.homework.dto.UpdateUser;
 import ru.skypro.homework.dto.User;
 
+import static ru.skypro.homework.util.AppConstants.FRONTEND_URL;
+
 @Slf4j
-@CrossOrigin(value = "http://localhost:3000")
+@CrossOrigin(value = FRONTEND_URL)
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/users")

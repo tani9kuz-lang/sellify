@@ -8,8 +8,10 @@ import ru.skypro.homework.dto.Comment;
 import ru.skypro.homework.dto.Comments;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
 
+import static ru.skypro.homework.util.AppConstants.FRONTEND_URL;
+
 @Slf4j
-@CrossOrigin(value = "http://localhost:3000")
+@CrossOrigin(value = FRONTEND_URL)
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/ads")

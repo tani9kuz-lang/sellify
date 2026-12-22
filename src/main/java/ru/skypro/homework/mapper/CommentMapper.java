@@ -1,49 +1,36 @@
 package ru.skypro.homework.mapper;
 
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import ru.skypro.homework.dto.Comment;
 import ru.skypro.homework.dto.Comments;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
 import ru.skypro.homework.model.CommentEntity;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
-@Component
-public class CommentMapper {
+@Mapper(componentModel = "spring")
+public interface CommentMapper {
 
-    public Comment toDto(CommentEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-        Comment dto = new Comment();
-        dto.setPk(entity.getId());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setText(entity.getText());
-        if (entity.getAuthor() != null) {
-            dto.setAuthor(entity.getAuthor().getId());
-            dto.setAuthorFirstName(entity.getAuthor().getFirstName());
-            dto.setAuthorImage(entity.getAuthor().getImage());
-        }
-        return dto;
-    }
+    @Mapping(target = "pk", source = "id")
+    @Mapping(target = "author", source = "author.id")
+    @Mapping(target = "authorFirstName", source = "author.firstName")
+    @Mapping(target = "authorImage", source = "author.image")
+    Comment toDto(CommentEntity entity);
 
-    public Comments toCommentsDto(List<CommentEntity> entities) {
+    List<Comment> toDtoList(List<CommentEntity> entities);
+
+    default Comments toCommentsDto(List<CommentEntity> entities) {
         Comments comments = new Comments();
-        List<Comment> dtoList = entities.stream()
-                .map(this::toDto)
-                .collect(Collectors.toList());
+        List<Comment> dtoList = toDtoList(entities);
         comments.setCount(dtoList.size());
         comments.setResults(dtoList);
         return comments;
     }
 
-    public CommentEntity toEntity(CreateOrUpdateComment dto) {
-        if (dto == null) {
-            return null;
-        }
-        CommentEntity entity = new CommentEntity();
-        entity.setText(dto.getText());
-        return entity;
-    }
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "author", ignore = true)
+    @Mapping(target = "ad", ignore = true)
+    CommentEntity toEntity(CreateOrUpdateComment dto);
 }

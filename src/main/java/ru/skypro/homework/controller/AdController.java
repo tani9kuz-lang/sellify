@@ -15,8 +15,10 @@ import ru.skypro.homework.dto.ExtendedAd;
 import java.util.ArrayList;
 import java.util.List;
 
+import static ru.skypro.homework.util.AppConstants.FRONTEND_URL;
+
 @Slf4j
-@CrossOrigin(value = "http://localhost:3000")
+@CrossOrigin(value = FRONTEND_URL)
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/ads")

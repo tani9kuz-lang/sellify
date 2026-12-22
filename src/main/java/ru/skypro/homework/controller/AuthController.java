@@ -12,8 +12,10 @@ import ru.skypro.homework.dto.Login;
 import ru.skypro.homework.dto.Register;
 import ru.skypro.homework.service.AuthService;
 
+import static ru.skypro.homework.util.AppConstants.FRONTEND_URL;
+
 @Slf4j
-@CrossOrigin(value = "http://localhost:3000")
+@CrossOrigin(value = FRONTEND_URL)
 @RestController
 @RequiredArgsConstructor
 public class AuthController {

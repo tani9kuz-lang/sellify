@@ -1,0 +1,33 @@
+--liquibase formatted sql
+
+--changeset tkuznetsova:1
+CREATE TABLE users(
+    id         SERIAL PRIMARY KEY,
+    email      VARCHAR(32)  NOT NULL UNIQUE,
+    password   VARCHAR(255) NOT NULL,
+    first_name VARCHAR(16)  NOT NULL,
+    last_name  VARCHAR(16)  NOT NULL,
+    phone      VARCHAR(20)  NOT NULL,
+    role       VARCHAR(255) NOT NULL,
+    image      VARCHAR(255)
+);
+
+CREATE TABLE ads(
+    id          SERIAL PRIMARY KEY,
+    title       VARCHAR(32) NOT NULL,
+    price       INTEGER     NOT NULL,
+    description VARCHAR(64) NOT NULL,
+    image       VARCHAR(255),
+    author_id   INTEGER     NOT NULL,
+    CONSTRAINT fk_ads_author FOREIGN KEY (author_id) REFERENCES users (id)
+);
+
+CREATE TABLE comments(
+    id         SERIAL PRIMARY KEY,
+    created_at BIGINT      NOT NULL,
+    text       VARCHAR(64) NOT NULL,
+    author_id  INTEGER     NOT NULL,
+    ad_id      INTEGER     NOT NULL,
+    CONSTRAINT fk_comments_author FOREIGN KEY (author_id) REFERENCES users (id),
+    CONSTRAINT fk_comments_ad FOREIGN KEY (ad_id) REFERENCES ads (id)
+);
