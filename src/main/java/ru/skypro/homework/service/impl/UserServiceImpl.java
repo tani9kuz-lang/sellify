@@ -8,7 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 import ru.skypro.homework.dto.NewPassword;
 import ru.skypro.homework.dto.UpdateUser;
 import ru.skypro.homework.dto.User;
-import ru.skypro.homework.exception.ForbiddenException;
+import ru.skypro.homework.exception.BadRequestException;
 import ru.skypro.homework.exception.NotFoundException;
 import ru.skypro.homework.mapper.UserMapper;
 import ru.skypro.homework.model.UserEntity;
@@ -30,11 +30,14 @@ public class UserServiceImpl implements UserService {
     public void setPassword(NewPassword newPassword, String username) {
         UserEntity user = findUserByEmail(username);
         if (!passwordEncoder.matches(newPassword.getCurrentPassword(), user.getPassword())) {
-            throw new ForbiddenException("Неверный текущий пароль");
+            throw new BadRequestException("Неверный текущий пароль");
         }
         user.setPassword(passwordEncoder.encode(newPassword.getNewPassword()));
         userRepository.save(user);
     }
+
+
+
 
     @Override
     @Transactional(readOnly = true)

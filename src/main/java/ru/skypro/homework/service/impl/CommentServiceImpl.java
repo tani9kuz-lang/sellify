@@ -1,6 +1,7 @@
 package ru.skypro.homework.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.skypro.homework.dto.Comment;
@@ -52,6 +53,7 @@ public class CommentServiceImpl implements CommentService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN') or @permissionService.isCommentAuthor(#commentId, authentication.name)")
     public void deleteComment(Integer adId, Integer commentId) {
         CommentEntity comment = commentRepository.findByIdAndAdId(commentId, adId)
                 .orElseThrow(() -> new NotFoundException("Комментарий не найден"));
@@ -60,6 +62,7 @@ public class CommentServiceImpl implements CommentService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN') or @permissionService.isCommentAuthor(#commentId, authentication.name)")
     public Comment updateComment(Integer adId, Integer commentId, CreateOrUpdateComment dto) {
         CommentEntity comment = commentRepository.findByIdAndAdId(commentId, adId)
                 .orElseThrow(() -> new NotFoundException("Комментарий не найден"));

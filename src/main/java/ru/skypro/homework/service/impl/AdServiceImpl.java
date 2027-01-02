@@ -1,6 +1,7 @@
 package ru.skypro.homework.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -53,6 +54,7 @@ public class AdServiceImpl implements AdService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN') or @permissionService.isAdAuthor(#id, authentication.name)")
     public void deleteAd(Integer id) {
         AdEntity ad = findAdById(id);
         commentRepository.deleteAllByAdId(id);
@@ -62,6 +64,7 @@ public class AdServiceImpl implements AdService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN') or @permissionService.isAdAuthor(#id, authentication.name)")
     public Ad updateAd(Integer id, CreateOrUpdateAd properties) {
         AdEntity ad = findAdById(id);
         adMapper.updateEntity(properties, ad);
@@ -78,6 +81,7 @@ public class AdServiceImpl implements AdService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN') or @permissionService.isAdAuthor(#id, authentication.name)")
     public byte[] updateAdImage(Integer id, MultipartFile image) {
         AdEntity ad = findAdById(id);
         imageService.deleteImage(ad.getImage());
